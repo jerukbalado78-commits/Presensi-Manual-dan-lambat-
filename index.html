@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Presensi Manual dan Lambat</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      color: darkblue;
+    }
+    section {
+      margin-bottom: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #f9f9f9;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    table, th, td {
+      border: 1px solid black;
+      text-align: center;
+      padding: 8px;
+    }
+    th {
+      background-color: lightblue;
+    }
+    input, button {
+      padding: 5px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Presensi Manual dan Lambat</h1>
+
+  <section>
+    <h2>1. Pengertian</h2>
+    <p>
+      Presensi manual adalah metode pencatatan kehadiran menggunakan cara tradisional,
+      seperti tanda tangan di buku absensi atau kartu ceklok. Cara ini sering dianggap
+      lambat karena membutuhkan waktu lebih banyak dibandingkan presensi digital.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Kelemahan</h2>
+    <ul>
+      <li>Memakan waktu lebih lama untuk mencatat satu per satu.</li>
+      <li>Rawan terjadi kecurangan, misalnya titip absen.</li>
+      <li>Data mudah hilang atau rusak jika hanya dicatat di kertas.</li>
+      <li>Tidak efisien untuk jumlah peserta yang banyak.</li>
+      <li>Kesalahan pencatatan lebih tinggi (salah nama/jam).</li>
+      <li>Merepotkan guru/petugas karena harus menghitung manual.</li>
+      <li>Tidak ada rekapan otomatis untuk laporan.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Kelebihan</h2>
+    <ul>
+      <li>Tidak membutuhkan listrik, internet, atau perangkat khusus.</li>
+      <li>Mudah dilakukan di mana saja tanpa sistem tambahan.</li>
+      <li>Biaya murah karena hanya perlu buku atau kertas.</li>
+      <li>Sederhana, sehingga mudah dipahami siapa saja.</li>
+      <li>Tidak tergantung pada teknologi (aman jika listrik padam).</li>
+      <li>Bisa dijadikan arsip fisik yang nyata.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Dampak</h2>
+    <ul>
+      <li>Menurunkan efisiensi karena proses absensi lama.</li>
+      <li>Mengurangi waktu belajar/kerja karena antre tanda tangan.</li>
+      <li>Data kehadiran kurang akurat jika terjadi kesalahan tulis.</li>
+      <li>Menimbulkan potensi kecurangan (misalnya titip tanda tangan).</li>
+      <li>Menyulitkan saat rekap data untuk laporan.</li>
+      <li>Kurang praktis di era digital yang serba cepat.</li>
+      <li>Dapat membuat guru/petugas lebih lelah karena pekerjaan ganda.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Solusi</h2>
+    <p>
+      Solusi dari permasalahan presensi manual adalah beralih ke sistem presensi digital,
+      misalnya menggunakan barcode, fingerprint, atau aplikasi online yang lebih cepat
+      dan akurat.
+    </p>
+  </section>
+
+  <section>
+    <h2>6. Kesimpulan</h2>
+    <p>
+      Presensi manual memang memiliki beberapa kelebihan, seperti sederhana dan murah,
+      namun kelemahan serta dampaknya jauh lebih banyak. Oleh karena itu, penerapan
+      teknologi presensi digital menjadi pilihan terbaik untuk meningkatkan efektivitas
+      dan efisiensi.
+    </p>
+  </section>
+
+  <section>
+    <h2>Simulasi Presensi Manual</h2>
+    <input type="text" id="nama" placeholder="Masukkan Nama">
+    <button onclick="absen()">Absen</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama</th>
+          <th>Waktu Absen</th>
+        </tr>
+      </thead>
+      <tbody id="tabelPresensi"></tbody>
+    </table>
+  </section>
+
+  <script>
+    let nomor = 1;
+
+    function absen() {
+      const nama = document.getElementById("nama").value;
+      if (nama === "") {
+        alert("Isi dulu nama kamu!");
+        return;
+      }
+
+      const waktu = new Date().toLocaleTimeString();
+      const tabel = document.getElementById("tabelPresensi");
+
+      const row = tabel.insertRow();
+      row.insertCell(0).innerText = nomor++;
+      row.insertCell(1).innerText = nama;
+      row.insertCell(2).innerText = waktu;
+
+      document.getElementById("nama").value = "";
+    }
+  </script>
+</body>
+</html>
